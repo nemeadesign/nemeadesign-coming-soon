@@ -30,3 +30,8 @@ Manda il contatto a Klaviyo con l'API client, che usa solo la chiave pubblica de
   Gilroy non va mai messo in questo repository: è pubblico.
 - Quando il dominio sarà collegato: aggiungere il file `CNAME` con `www.nemeadesign.com`
   e i record DNS di GitHub Pages. Al lancio del negozio il dominio passa a Shopify e questo repository si archivia.
+
+## Pagina /2027 (auguri)
+
+`2027/index.html`: biglietto interattivo di buon anno (il leone nel buio), in inglese, con `noindex` e senza link dalla home.
+È generata: i sorgenti stanno in NemeaOS, `progetti/brand-identity/codice/biglietti-auguri/`. Online dal 27/12/2026, ok di Claudio.
