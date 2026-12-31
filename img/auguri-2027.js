@@ -106,9 +106,12 @@ function valore(k, t) {
 }
 const stato = t => Object.fromEntries(Object.keys(CHIAVI).map(k => [k, valore(k, t)]));
 
-const FINE = 8.7, DISSOLVE = .9, html = document.documentElement;
+/* Ritmo della home (Claudio, 31/12/2026): veloce, chi arriva deve vedere il sito. Il leone corre, l'augurio resta il tempo di leggerlo.
+   Coppie [secondi veri, punto del film]. */
+const RITMO = [[0, 1.05], [.3, 1.25], [1.1, 2.75], [1.55, 3.35], [1.95, 4.4], [2.65, 5.75], [2.9, 6.1], [4, 7.4]];
+const film = t => { for (let i = 1; i < RITMO.length; i++) if (t <= RITMO[i][0]) { const [a, x] = RITMO[i - 1], [b, y] = RITMO[i]; return x + (y - x) * (t - a) / (b - a); } return 7.4; };
+const FINE = 4, DISSOLVE = .6, html = document.documentElement;
 const immagine = document.currentScript.src.replace(/[^/]*$/, 'auguri-2027.png');
-const SALTA = { en: 'Skip', de: 'Überspringen', es: 'Saltar', fr: 'Passer', it: 'Salta' }[html.lang] || 'Skip';
 const im = new Image(); im.onload = parti; im.onerror = () => html.classList.remove('auguri'); im.src = immagine;
 function parti() {
   if (!html.classList.contains('auguri')) return;            // rete lenta: il sito e' gia' comparso, niente film
@@ -116,12 +119,10 @@ function parti() {
   const velo = document.createElement('div'); velo.id = 'auguri';
   velo.innerHTML = '<style>#auguri{position:fixed;inset:0;z-index:20;background:#0A0A0A;color:#F5F5F5;text-align:center;font-family:Urbanist,Arial,sans-serif;font-weight:300;line-height:1.2;overflow:hidden}'
     + '#auguri canvas{position:absolute;inset:0;width:100%;height:100%}#auguri p{position:absolute;left:20px;right:20px;opacity:0}'
-    + '#auguri .a{letter-spacing:-.01em}#auguri .b{color:#A8AAAD}'
-    + '#auguri button{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(clamp(18px,5vh,48px) + env(safe-area-inset-bottom));min-height:44px;padding:0 22px;background:none;border:0;color:#A8AAAD;font:400 16px Urbanist,Arial,sans-serif;cursor:pointer}'
-    + '#auguri button:hover,#auguri button:focus-visible{color:#F5F5F5}</style>'
-    + '<canvas aria-hidden="true"></canvas><p class="a" lang="en">Happy New Year</p><p class="b" lang="en">Something is taking shape</p><button type="button"></button>';
-  const c = velo.querySelector('canvas'), a = velo.querySelector('.a'), b = velo.querySelector('.b'), salta = velo.querySelector('button');
-  salta.textContent = SALTA;
+    + '#auguri .a{letter-spacing:-.01em}'
+    + '</style>'
+    + '<canvas aria-hidden="true"></canvas><p class="a" lang="en">Happy New Year</p>';
+  const c = velo.querySelector('canvas'), a = velo.querySelector('.a');
   const disegna = creaScena(c, im);
   if (!disegna) return html.classList.remove('auguri');
   const sotto = [...document.body.children].filter(e => !e.inert); for (const e of sotto) e.inert = true;
@@ -134,20 +135,20 @@ function parti() {
     geo = { cx: W / 2 * dpr, cy: cy * dpr, scala: s * dpr };
     const sottoAnno = cy - 135 * s + 63 * s + Math.max(20, 44 * s);
     const g = Math.max(22, Math.min(86 * s, 54));            // l'augurio resta sempre piu' stretto dell'anno
-    a.style.fontSize = g + 'px'; b.style.fontSize = Math.max(16, Math.min(50 * s, 24)) + 'px';
-    a.style.top = sottoAnno + 'px'; b.style.top = sottoAnno + g * 1.2 + Math.max(10, 50 * s) + 'px';
+    a.style.fontSize = g + 'px';
+    a.style.top = sottoAnno + 'px';
   }
   misura(); addEventListener('resize', misura);
   const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  let t = calmo ? FINE - 3 : 0, prima = 0, via = 0, finito = false;
+  let t = calmo ? FINE - 2 : 0, prima = 0, via = 0, finito = false;
   function chiudi() { if (!via) { via = t; html.classList.remove('auguri'); for (const e of sotto) e.inert = false; } }
-  salta.addEventListener('click', chiudi);
+  velo.addEventListener('click', chiudi);      // un tocco porta subito al sito
   addEventListener('keydown', function esc(e) { if (finito) removeEventListener('keydown', esc); else if (e.key === 'Escape') chiudi(); });
   function giro(ora) {
     if (prima) t += Math.min(.25, (ora - prima) / 1000); prima = ora;      // in una scheda nascosta il film aspetta
     if (t >= FINE) chiudi();
-    const s = stato(calmo ? 7.4 : via ? Math.min(t, FINE) : t);
-    disegna({ ...s, ...geo }); a.style.opacity = s.testo1; b.style.opacity = s.testo2;
+    const s = stato(calmo ? 7.4 : film(t));
+    disegna({ ...s, ...geo }); a.style.opacity = s.testo1;
     if (via) {
       const x = Math.min(1, (t - via) / DISSOLVE); velo.style.opacity = 1 - x * x * (3 - 2 * x); velo.style.pointerEvents = 'none';
       if (x >= 1) { finito = true; velo.remove(); removeEventListener('resize', misura); return; }

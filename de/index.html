@@ -16,12 +16,12 @@
   <link rel="alternate" hreflang="x-default" href="https://www.nemeadesign.com/">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Nemea Design","url":"https://www.nemeadesign.com/de/","logo":"https://www.nemeadesign.com/img/nemea-design-logo.png","description":"Carbonfaser, in jeder Form, die Sie sich vorstellen. Spoiler, Heckflügel, Frontsplitter, Seitenschweller und Motorhauben aus Prepreg-Carbon, im Clean Room laminiert und im Autoklaven ausgehärtet, im Motor Valley in Italien. Direkt vom Hersteller, ohne Zwischenhändler.","address":{"@type":"PostalAddress","addressRegion":"Emilia-Romagna","addressCountry":"IT"},"knowsAbout":["Spoiler","Heckflügel","Frontsplitter","Seitenschweller","Motorhaube","Diffusor","Spiegelkappen","Interieur","Prepreg-Carbonfaser","3D-Scan","3D-Modellierung und -Bearbeitung","Plotterzuschnitt","Clean Room","Autoklav","Formen","CFD-Simulation","Carbon fiber"]}</script>
   <!-- /lingue-head -->
-  <!-- auguri 2027: film di apertura, una volta per visita. Si accende e si spegne da solo. Prova: ?auguri=prova. Dal 8/1/2027 si puo' togliere -->
+  <!-- auguri 2027: film di apertura, una volta per visita. Si accende e si spegne da solo. Prova: ?auguri=prova. Dal 11/1/2027 si puo' togliere -->
   <style>html.auguri { overflow: hidden; } html.auguri::before { content: ''; position: fixed; inset: 0; z-index: 19; background: #0a0a0a; }</style>
   <script>
     (function () {
       var prova = new URLSearchParams(location.search).get('auguri') === 'prova', ora = Date.now();
-      var attivo = ora >= Date.UTC(2026, 11, 31, 23) && ora < Date.UTC(2027, 0, 7, 23);   // ora italiana: 1/1 00:00 - 7/1 24:00
+      var attivo = ora >= Date.UTC(2026, 11, 31, 23) && ora < Date.UTC(2027, 0, 10, 23);   // ora italiana: 1/1 00:00 - 10/1 24:00
       var visto = false; try { visto = sessionStorage.getItem('auguri2027'); } catch (e) {}
       if (!prova && (!attivo || visto)) return;
       try { sessionStorage.setItem('auguri2027', '1'); } catch (e) {}

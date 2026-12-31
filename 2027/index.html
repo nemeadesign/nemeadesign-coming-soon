@@ -12,7 +12,7 @@
     // Fuori dalla settimana degli auguri questa pagina porta alla home. Chi la vede non rivede il film sulla home.
     (function () {
       var prova = new URLSearchParams(location.search).get('auguri') === 'prova', ora = Date.now();
-      var attivo = ora >= Date.UTC(2026, 11, 31, 23) && ora < Date.UTC(2027, 0, 7, 23);   // ora italiana: 1/1 00:00 - 7/1 24:00
+      var attivo = ora >= Date.UTC(2026, 11, 31, 23) && ora < Date.UTC(2027, 0, 10, 23);   // ora italiana: 1/1 00:00 - 10/1 24:00
       if (!prova && !attivo) return location.replace('../');
       try { sessionStorage.setItem('auguri2027', '1'); } catch (e) {}
     })();
