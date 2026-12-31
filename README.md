@@ -35,3 +35,10 @@ Manda il contatto a Klaviyo con l'API client, che usa solo la chiave pubblica de
 
 `2027/index.html`: biglietto interattivo di buon anno (il leone nel buio), in inglese, con `noindex` e senza link dalla home.
 È generata: i sorgenti stanno in NemeaOS, `progetti/brand-identity/codice/biglietti-auguri/`. Online dal 27/12/2026, ok di Claudio.
+
+## Film degli auguri 2027 sulla home
+
+Blocco «auguri 2027» in `index.html` + `img/auguri-2027.js` e `img/auguri-2027.png` (generati, sorgenti nella stessa cartella di NemeaOS).
+Si accende da solo nel browser dalle 00:00 dell'1/1/2027 a tutto il 10/1/2027 (ora italiana), una volta per visita, dura 4 secondi e poi lascia il sito.
+Fuori da quelle date la home è quella normale e `/2027` porta alla home. Per vederlo comunque: `?auguri=prova`.
+Dopo il 10/1/2027 il blocco si può togliere (poi rigenerare le lingue). Ok di Claudio il 31/12/2026.
