@@ -116,7 +116,7 @@ function parti() {
   const velo = document.createElement('div'); velo.id = 'auguri';
   velo.innerHTML = '<style>#auguri{position:fixed;inset:0;z-index:20;background:#0A0A0A;color:#F5F5F5;text-align:center;font-family:Urbanist,Arial,sans-serif;font-weight:300;line-height:1.2;overflow:hidden}'
     + '#auguri canvas{position:absolute;inset:0;width:100%;height:100%}#auguri p{position:absolute;left:20px;right:20px;opacity:0}'
-    + '#auguri .a{font-size:clamp(30px,8vw,54px);letter-spacing:-.01em}#auguri .b{font-size:clamp(18px,4.6vw,24px);color:#A8AAAD}'
+    + '#auguri .a{letter-spacing:-.01em}#auguri .b{color:#A8AAAD}'
     + '#auguri button{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(clamp(18px,5vh,48px) + env(safe-area-inset-bottom));min-height:44px;padding:0 22px;background:none;border:0;color:#A8AAAD;font:400 16px Urbanist,Arial,sans-serif;cursor:pointer}'
     + '#auguri button:hover,#auguri button:focus-visible{color:#F5F5F5}</style>'
     + '<canvas aria-hidden="true"></canvas><p class="a" lang="en">Happy New Year</p><p class="b" lang="en">Something is taking shape</p><button type="button"></button>';
@@ -133,7 +133,9 @@ function parti() {
     const s = Math.min((W - 40) / 960, (H - 210) / 700, 1), cy = Math.max(H * .47, 340 * s + 20);
     geo = { cx: W / 2 * dpr, cy: cy * dpr, scala: s * dpr };
     const sottoAnno = cy - 135 * s + 63 * s + Math.max(20, 44 * s);
-    a.style.top = sottoAnno + 'px'; b.style.top = sottoAnno + Math.max(56, Math.min(W * .08, 54) * 1.2 + 20) + 'px';
+    const g = Math.max(22, Math.min(86 * s, 54));            // l'augurio resta sempre piu' stretto dell'anno
+    a.style.fontSize = g + 'px'; b.style.fontSize = Math.max(16, Math.min(50 * s, 24)) + 'px';
+    a.style.top = sottoAnno + 'px'; b.style.top = sottoAnno + g * 1.2 + Math.max(10, 50 * s) + 'px';
   }
   misura(); addEventListener('resize', misura);
   const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
