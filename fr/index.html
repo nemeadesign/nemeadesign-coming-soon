@@ -16,6 +16,21 @@
   <link rel="alternate" hreflang="x-default" href="https://www.nemeadesign.com/">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Nemea Design","url":"https://www.nemeadesign.com/fr/","logo":"https://www.nemeadesign.com/img/nemea-design-logo.png","description":"La fibre de carbone, dans toutes les formes que vous imaginez. Ailerons, spoilers, splitters, bas de caisse et capots en carbone pré-imprégné, drapés en clean room et cuits en autoclave dans la Motor Valley, en Italie. Directement du fabricant, sans intermédiaires.","address":{"@type":"PostalAddress","addressRegion":"Emilia-Romagna","addressCountry":"IT"},"knowsAbout":["Aileron","Spoiler","Splitter avant","Bas de caisse","Capot","Diffuseur","Coques de rétroviseurs","Intérieur","Carbone pré-imprégné","Numérisation 3D","Modélisation et usinage 3D","Découpe au plotter","Clean room","Autoclave","Moules","Simulation CFD","Carbon fiber"]}</script>
   <!-- /lingue-head -->
+  <!-- auguri 2027: film di apertura, una volta per visita. Si accende e si spegne da solo. Prova: ?auguri=prova. Dal 8/1/2027 si puo' togliere -->
+  <style>html.auguri { overflow: hidden; } html.auguri::before { content: ''; position: fixed; inset: 0; z-index: 19; background: #0a0a0a; }</style>
+  <script>
+    (function () {
+      var prova = new URLSearchParams(location.search).get('auguri') === 'prova', ora = Date.now();
+      var attivo = ora >= Date.UTC(2026, 11, 31, 23) && ora < Date.UTC(2027, 0, 7, 23);   // ora italiana: 1/1 00:00 - 7/1 24:00
+      var visto = false; try { visto = sessionStorage.getItem('auguri2027'); } catch (e) {}
+      if (!prova && (!attivo || visto)) return;
+      try { sessionStorage.setItem('auguri2027', '1'); } catch (e) {}
+      var h = document.documentElement, s = document.createElement('script');
+      var sito = function () { if (!window.auguriPartiti) h.classList.remove('auguri'); };
+      h.classList.add('auguri'); s.src = '../img/auguri-2027.js'; s.onerror = sito; document.head.appendChild(s);
+      setTimeout(sito, 4000);   // se la rete e' lenta si vede subito il sito
+    })();
+  </script>
   <link rel="icon" type="image/png" href="../img/favicon.png">
   <meta property="og:title" content="Nemea Design — Fibre de carbone. Toutes les formes que vous imaginez.">
   <meta property="og:description" content="La fibre de carbone, dans toutes les formes que vous imaginez. Ailerons, spoilers, splitters, bas de caisse et capots en carbone pré-imprégné, drapés en clean room et cuits en autoclave dans la Motor Valley, en Italie. Directement du fabricant, sans intermédiaires.">

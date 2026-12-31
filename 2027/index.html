@@ -8,6 +8,15 @@
 <title>2027</title>
 <meta name="description" content="Something is taking shape.">
 <meta name="robots" content="noindex">
+<script>
+    // Fuori dalla settimana degli auguri questa pagina porta alla home. Chi la vede non rivede il film sulla home.
+    (function () {
+      var prova = new URLSearchParams(location.search).get('auguri') === 'prova', ora = Date.now();
+      var attivo = ora >= Date.UTC(2026, 11, 31, 23) && ora < Date.UTC(2027, 0, 7, 23);   // ora italiana: 1/1 00:00 - 7/1 24:00
+      if (!prova && !attivo) return location.replace('../');
+      try { sessionStorage.setItem('auguri2027', '1'); } catch (e) {}
+    })();
+</script>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.nemeadesign.com/2027/">
 <meta property="og:site_name" content="NEMEA">
